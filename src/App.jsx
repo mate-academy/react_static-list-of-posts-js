@@ -4,6 +4,7 @@ import postsFromServer from './api/posts.json';
 import commentsFromServer from './api/comments.json';
 import usersFromServer from './api/users.json';
 import { PostList } from './components/PostList/PostList';
+import { AppTitle } from './components/AppTitle/AppTitle';
 
 function prepareData() {
   const posts = postsFromServer.map(post => ({
@@ -17,7 +18,7 @@ function prepareData() {
 
 export const App = () => (
   <section className="App">
-    <h1 className="App__title">Static list of posts</h1>
+    <AppTitle />
     <PostList posts={prepareData()} />
   </section>
 );
