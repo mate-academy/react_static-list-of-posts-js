@@ -1,8 +1,26 @@
 import './App.scss';
 
-// import postsFromServer from './api/posts.json';
-// import commentsFromServer from './api/comments.json';
-// import usersFromServer from './api/users.json';
+import postsFromServer from './api/posts.json';
+import commentsFromServer from './api/comments.json';
+import usersFromServer from './api/users.json';
+
+const getUserId = idUs => {
+  return usersFromServer.find(elem => elem.id === idUs) || null;
+};
+
+const posts = postsFromServer.map(post => ({
+  ...post,
+  user: getUserId(post.userId),
+}));
+
+const getComments = idPos => {
+  return commentsFromServer.filter(comment => comment.postId === idPos);
+};
+
+const postsComments = posts.map(post => ({
+  ...post,
+  comments: getComments(post.id),
+}));
 
 export const App = () => (
   <section className="App">
