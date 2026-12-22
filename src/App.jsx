@@ -5,19 +5,21 @@ import commentsFromServer from './api/comments.json';
 import usersFromServer from './api/users.json';
 import { PostList } from './components/PostList/PostList';
 
-const getUserById  = (id) => {
-  return usersFromServer.find((user)=>id ===user.id)||null;
+const getUserById = id => {
+  return usersFromServer.find(user => id === user.id) || null;
 };
-const getCommentsByPost  = (post) => {
-  return commentsFromServer.filter((comment)=>post.id===comment.postId);
+
+const getCommentsByPost = post => {
+  return commentsFromServer.filter(comment => post.id === comment.postId);
 };
+
 const posts = () => {
   return postsFromServer.map(post => {
     return {
       ...post,
       user: getUserById(post.userId),
-      comments: getCommentsByPost(post)
-    }
+      comments: getCommentsByPost(post),
+    };
   });
 };
 
